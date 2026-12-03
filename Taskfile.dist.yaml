@@ -1,0 +1,71 @@
+# https://taskfile.dev
+version: '3'
+
+tasks:
+  default:
+    cmds:
+      - task --list --sort=none
+    silent: true
+
+  build:
+    desc: Build the firmware
+    preconditions: &cargo
+      - sh: command -v cargo
+        msg: "cargo not found — install Rust from https://rustup.rs/"
+      - sh: rustup target list --installed | grep -qx thumbv6m-none-eabi
+        msg: "thumbv6m-none-eabi missing — rustup target add thumbv6m-none-eabi"
+    cmds:
+      - cargo build --release
+
+  run:
+    desc: Flash the MKR through the CMSIS-DAP probe and stream the log (stop with Ctrl+C)
+    aliases: [flash]
+    preconditions:
+      - sh: command -v probe-rs
+        msg: "probe-rs not found — cargo install probe-rs-tools"
+      - sh: probe-rs list 2>/dev/null | grep -q '\['
+        msg: "no debug probe found — connect a CMSIS-DAP probe to the SWD pads of the MKR"
+    interactive: true
+    cmds:
+      - cargo run --release
+
+  fmt:
+    desc: Format all sources
+    aliases: [format]
+    preconditions: *cargo
+    cmds:
+      - cargo fmt
+
+  fmt:check:
+    desc: Check formatting without modifying files
+    preconditions: *cargo
+    cmds:
+      - cargo fmt --check
+
+  lint:
+    desc: Run clippy with warnings as errors
+    preconditions: *cargo
+    cmds:
+      - cargo clippy --release -- -D warnings
+
+  lint:fix:
+    desc: Apply clippy fixes, then format
+    aliases: [fix]
+    preconditions: *cargo
+    cmds:
+      - cargo clippy --release --fix --allow-dirty --allow-staged
+      - task: fmt
+
+  check:
+    desc: Run all static checks
+    cmds:
+      - task: fmt:check
+      - task: lint
+
+  clean:
+    desc: Remove build artifacts
+    preconditions: *cargo
+    status:
+      - test ! -d target
+    cmds:
+      - cargo clean
