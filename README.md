@@ -77,10 +77,16 @@ is split in two, about 0.16 s apart: most likely a collision, followed by the re
 Packets have no addresses, so this only works with two radios. The code is in
 [`src/node.rs`](src/node.rs).
 
+## Wiring
+
+![Wiring of the MKR and both radios](docs/wiring.svg)
+
+Power, ground and SPI are daisy-chained from the MKR through one radio to the other. `SEL` and `IRQ`
+go directly to the MKR. Each radio also needs a wire of 165 mm as its antenna.
+
 ## Run
 
-The wiring table is at the top of [`src/main.rs`](src/main.rs). Connect a CMSIS-DAP probe to the
-MKR, set its ID in `.cargo/config.toml`, then run:
+Connect a CMSIS-DAP probe to the MKR, set its ID in `.cargo/config.toml`, then run:
 
 ```shell
 cargo run --release
