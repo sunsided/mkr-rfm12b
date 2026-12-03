@@ -1,4 +1,7 @@
-//! A radio node that avoids collisions and confirms packets.
+//! A radio node that avoids collisions with CSMA/CA and confirms packets.
+//!
+//! CSMA/CA stands for carrier-sense multiple access with collision avoidance. This is a simple
+//! form of it, without the channel reservation (RTS/CTS) of Wi-Fi.
 //!
 //! - **Avoid:** a node waits for a random time, then sends only if the channel is free.
 //! - **Detect:** the receiver checks the CRC and confirms only intact packets.
