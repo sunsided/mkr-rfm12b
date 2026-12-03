@@ -16,9 +16,7 @@ In 2013, I tried to get these exact two modules (with their exact two wire anten
 each other, in order to send control commands to a robotics platform. I remember it working fine
 until one morning it didn't, and I never found out why. What's left of that is
 [avr-rfm12](https://github.com/sunsided/avr-rfm12), and going by the logs in there, the receiver
-got exactly one packet per power-up and then went silent
-([post-mortem](https://github.com/sunsided/avr-rfm12/blob/master/EPILOGUE.md)). This is the second
-attempt.
+got exactly one packet per power-up and then went silent. This is the second attempt.
 
 ![Desk with the MKR, both radios and a laptop that runs SDR++](docs/desk.jpg)
 
