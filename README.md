@@ -1,8 +1,10 @@
 # RFM12B on an Arduino MKR WiFi 1010
 
 Example firmware for the [`rfm12b`](https://github.com/sunsided/rfm12b) driver. One MKR drives
-two RFM12B radios. About once per second, radio A sends `ping` to radio B, and B answers with
-`pong`.
+two RFM12B radios. About once per second, radio A sends `ping` to radio B, then B sends
+`pong` to A.
+
+![Desk with the MKR, both radios and a laptop that runs SDR++](docs/desk.jpg)
 
 ![Spectrum and waterfall in SDR++ with two tones near 433.91 and 434.09 MHz](docs/sdrpp.jpg)
 
