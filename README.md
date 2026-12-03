@@ -1,5 +1,11 @@
 # RFM12B on an Arduino MKR WiFi 1010
 
+[![rfm12b on crates.io][crates-image]][crates-link]
+![Board][board-image]
+![Radio][radio-image]
+![MSRV][msrv-image]
+[![EUPL 1.2 licensed][license-image]](LICENSE)
+
 Example firmware for the [`rfm12b`](https://github.com/sunsided/rfm12b) driver. One MKR drives
 two RFM12B radios. Once per second, radio A wants to send `ping` and radio B wants to send `pong`,
 both at the same time, so they have to sort out who goes first.
@@ -90,3 +96,10 @@ This overwrites the Arduino bootloader. The log shows the result of each packet:
 ## License
 
 [EUPL-1.2](LICENSE)
+
+[crates-image]: https://img.shields.io/crates/v/rfm12b?label=rfm12b
+[crates-link]: https://crates.io/crates/rfm12b
+[board-image]: https://img.shields.io/badge/board-Arduino_MKR_WiFi_1010-00979D?logo=arduino&logoColor=white
+[radio-image]: https://img.shields.io/badge/radio-433_MHz-orange
+[msrv-image]: https://img.shields.io/badge/rustc-1.88+-blue.svg
+[license-image]: https://img.shields.io/badge/License-EUPL_1.2-blue.svg
