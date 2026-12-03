@@ -4,6 +4,14 @@ Example firmware for the [`rfm12b`](https://github.com/sunsided/rfm12b) driver. 
 two RFM12B radios. About once per second, radio A sends `ping` to radio B, then B sends
 `pong` to A.
 
+In 2013, I tried to get these exact two modules (with their exact two wire antennas) to talk to
+each other, in order to send control commands to a robotics platform. I remember it working fine
+until one morning it didn't, and I never found out why. What's left of that is
+[avr-rfm12](https://github.com/sunsided/avr-rfm12), and going by the logs in there, the receiver
+got exactly one packet per power-up and then went silent
+([post-mortem](https://github.com/sunsided/avr-rfm12/blob/master/EPILOGUE.md)). This is the second
+attempt.
+
 ![Desk with the MKR, both radios and a laptop that runs SDR++](docs/desk.jpg)
 
 ![Spectrum and waterfall in SDR++ with two tones near 433.91 and 434.09 MHz](docs/sdrpp.jpg)
