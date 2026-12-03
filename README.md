@@ -8,7 +8,7 @@
 
 Example firmware for the [`rfm12b`](https://github.com/sunsided/rfm12b) driver. One MKR drives
 two RFM12B radios. Once per second, radio A wants to send `ping` and radio B wants to send `pong`,
-both at the same time, so they have to sort out who goes first.
+both at the same time, so they have to sort out who goes first using collision detection and avoidance.
 
 They do so at 434.0 MHz, in the 433 MHz ISM band (433.05 to 434.79 MHz), which they share with
 remote controls, weather stations and the radio amateurs, whose 70 cm band covers it. In Germany,
