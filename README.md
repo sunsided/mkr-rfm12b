@@ -42,5 +42,4 @@ This overwrites the Arduino bootloader. The log shows the result of each packet:
 
 ## License
 
-Licensed under your choice of [EUPL-1.2](LICENSE-EUPL), [Apache-2.0](LICENSE-APACHE) or
-[MIT](LICENSE-MIT).
+[EUPL-1.2](LICENSE)
